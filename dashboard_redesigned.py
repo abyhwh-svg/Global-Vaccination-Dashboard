@@ -10,30 +10,6 @@ import plotly.graph_objects as go
 import streamlit as st
 
 st.set_page_config(page_title="Global Vaccination & Disease Dashboard", page_icon="🌍", layout="wide", initial_sidebar_state="collapsed")
-st.markdown("""
-<style>
-.stApp {
-    background: linear-gradient(
-        135deg,
-        #030B1B 0%,
-        #092444 45%,
-        #07172E 75%,
-        #03101F 100%
-    );
-    color: #E6F5FF;
-}
-
-h1, h2, h3, p, label {
-    color: #E6F5FF !important;
-}
-
-[data-testid="stVerticalBlockBorderWrapper"] {
-    background: rgba(9, 39, 73, 0.65);
-    border-radius: 16px;
-}
-</style>
-""", unsafe_allow_html=True)
-
 
 st.markdown("""<style>
 .block-container {padding-top:1rem;padding-bottom:1rem;max-width:1900px}
@@ -43,58 +19,6 @@ h2,h3 {margin-top:.4rem!important}
 [data-testid="stVerticalBlockBorderWrapper"] {border-radius:14px}
 @media(max-width:750px){.block-container{padding:0.6rem 0.6rem 1rem}h1{font-size:1.35rem!important}}
 </style>""", unsafe_allow_html=True)
-st.markdown("""
-<style>
-.stApp {
-    background: linear-gradient(
-        135deg,
-        #030B1B 0%,
-        #092444 45%,
-        #07172E 75%,
-        #03101F 100%
-    );
-    color: #E6F5FF;
-}
-
-h1, h2, h3, p, label {
-    color: #E6F5FF !important;
-}
-
-[data-testid="stVerticalBlockBorderWrapper"] {
-    background: rgba(9, 39, 73, 0.65);
-    border-radius: 16px;
-}
-</style>
-""", unsafe_allow_html=True)
-
-
-st.markdown("""
-<style>
-.medical-icons {
-    display: flex;
-    justify-content: space-between;
-    margin: 10px 0;
-}
-.medical-icon {
-    font-size: 48px;
-    animation: float-icon 3s ease-in-out infinite;
-    transition: transform 0.3s;
-    cursor: pointer;
-}
-.medical-icon:hover {
-    animation-play-state: paused;
-    transform: scale(1.3) rotate(12deg);
-}
-@keyframes float-icon {
-    0%, 100% { translate: 0 0; }
-    50% { translate: 0 -10px; }
-}
-</style>
-<div class="medical-icons">
-    <span class="medical-icon" title="Vaccination">💉</span>
-    <span class="medical-icon" title="Disease Surveillance">🦠</span>
-</div>
-""", unsafe_allow_html=True)
 
 ROOT = Path(__file__).resolve().parent
 SEARCH_DIRS = [ROOT / "cleaned_data", ROOT / "datasets", ROOT]
