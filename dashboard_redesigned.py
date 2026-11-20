@@ -10,6 +10,30 @@ import plotly.graph_objects as go
 import streamlit as st
 
 st.set_page_config(page_title="Global Vaccination & Disease Dashboard", page_icon="🌍", layout="wide", initial_sidebar_state="collapsed")
+st.markdown("""
+<style>
+.stApp {
+    background: linear-gradient(
+        135deg,
+        #030B1B 0%,
+        #092444 45%,
+        #07172E 75%,
+        #03101F 100%
+    );
+    color: #E6F5FF;
+}
+
+h1, h2, h3, p, label {
+    color: #E6F5FF !important;
+}
+
+[data-testid="stVerticalBlockBorderWrapper"] {
+    background: rgba(9, 39, 73, 0.65);
+    border-radius: 16px;
+}
+</style>
+""", unsafe_allow_html=True)
+
 
 st.markdown("""<style>
 .block-container {padding-top:1rem;padding-bottom:1rem;max-width:1900px}
@@ -19,6 +43,113 @@ h2,h3 {margin-top:.4rem!important}
 [data-testid="stVerticalBlockBorderWrapper"] {border-radius:14px}
 @media(max-width:750px){.block-container{padding:0.6rem 0.6rem 1rem}h1{font-size:1.35rem!important}}
 </style>""", unsafe_allow_html=True)
+st.markdown("""
+<style>
+.stApp {
+    background: linear-gradient(
+        135deg,
+        #030B1B 0%,
+        #092444 45%,
+        #07172E 75%,
+        #03101F 100%
+    );
+    color: #E6F5FF;
+}
+
+h1, h2, h3, p, label {
+    color: #E6F5FF !important;
+}
+
+[data-testid="stVerticalBlockBorderWrapper"] {
+    background: rgba(9, 39, 73, 0.65);
+    border-radius: 16px;
+}
+</style>
+""", unsafe_allow_html=True)
+
+
+# Complete syringe-and-germ cartoon for Streamlit.
+# Replace ONLY the previous components.html cartoon block with this block.
+import streamlit.components.v1 as components
+
+components.html(r'''
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}html,body{margin:0;background:transparent;overflow:hidden}
+.stage{position:relative;width:100%;height:210px;overflow:hidden;background:transparent;pointer-events:none}
+.actor{position:absolute;width:82px;height:98px;top:32px;will-change:left,top,transform,opacity}
+.actor svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 3px 7px #10d7f955)}
+.syringe{left:4%;animation:needle-route 18s linear infinite}
+.germ{left:80%;animation:germ-route 18s linear infinite}
+.syringe .barrel-green{transform-box:fill-box;transform-origin:center bottom;animation:fill-green 18s steps(1,end) infinite}
+.syringe .look-happy{animation:show-happy-s 18s steps(1,end) infinite}
+.syringe .look-search{animation:show-search-s 18s steps(1,end) infinite;opacity:0}
+.syringe .look-win{animation:show-win-s 18s steps(1,end) infinite;opacity:0}
+.germ .look-cheeky{animation:show-cheeky 18s steps(1,end) infinite}
+.germ .look-shock{animation:show-shock 18s steps(1,end) infinite;opacity:0}
+.germ .look-dizzy{animation:show-dizzy 18s steps(1,end) infinite;opacity:0}
+.puff{position:absolute;left:80%;top:50px;font:35px system-ui;color:#b3f9eb;opacity:0;animation:puff-move 18s linear infinite}
+@keyframes needle-route{
+  0%,9%{left:4%;top:40px;transform:rotate(-12deg)}
+  20%{left:27%;top:64px;transform:rotate(5deg)}
+  29%{left:48%;top:30px;transform:rotate(-8deg)}
+  35%{left:53%;top:48px;transform:rotate(12deg)}
+  43%{left:38%;top:48px;transform:rotate(-12deg)}
+  52%{left:57%;top:72px;transform:rotate(10deg)}
+  60%{left:68%;top:62px;transform:rotate(-4deg)}
+  66%,72%{left:72%;top:57px;transform:rotate(8deg)}
+  82%{left:46%;top:35px;transform:rotate(-12deg)}
+  100%{left:4%;top:40px;transform:rotate(-12deg)}
+}
+@keyframes germ-route{
+  0%,9%{left:80%;top:40px;opacity:1;transform:scale(1) rotate(0)}
+  20%{left:69%;top:80px;opacity:1;transform:scale(1) rotate(-14deg)}
+  27%{left:76%;top:20px;opacity:1;transform:scale(1) rotate(15deg)}
+  30%,37%{left:76%;top:20px;opacity:0;transform:scale(.1)}
+  38%{left:26%;top:86px;opacity:0;transform:scale(.1)}
+  40%{left:26%;top:86px;opacity:1;transform:scale(1.15) rotate(-15deg)}
+  51%{left:70%;top:82px;opacity:1;transform:scale(1) rotate(15deg)}
+  60%{left:78%;top:68px;opacity:1;transform:scale(.9)}
+  66%{left:77%;top:64px;opacity:1;transform:scale(.7) rotate(20deg)}
+  69%,73%{left:77%;top:64px;opacity:0;transform:scale(.05)}
+  76%{left:22%;top:30px;opacity:0;transform:scale(.2)}
+  79%{left:22%;top:30px;opacity:1;transform:scale(1.3) rotate(-20deg)}
+  88%{left:64%;top:50px;opacity:1;transform:scale(1)}
+  100%{left:80%;top:40px;opacity:1;transform:scale(1)}
+}
+@keyframes fill-green{0%,64%{opacity:0}65%,77%{opacity:.92}78%,100%{opacity:0}}
+@keyframes show-happy-s{0%,28%{opacity:1}29%,44%{opacity:0}45%,62%{opacity:1}63%,78%{opacity:0}79%,100%{opacity:1}}
+@keyframes show-search-s{0%,28%{opacity:0}29%,44%{opacity:1}45%,100%{opacity:0}}
+@keyframes show-win-s{0%,62%{opacity:0}63%,78%{opacity:1}79%,100%{opacity:0}}
+@keyframes show-cheeky{0%,24%{opacity:1}25%,38%{opacity:0}39%,49%{opacity:1}50%,79%{opacity:0}80%,100%{opacity:1}}
+@keyframes show-shock{0%,24%{opacity:0}25%,38%{opacity:1}39%,49%{opacity:0}50%,70%{opacity:1}71%,100%{opacity:0}}
+@keyframes show-dizzy{0%,70%{opacity:0}71%,79%{opacity:1}80%,100%{opacity:0}}
+@keyframes puff-move{0%,27%{opacity:0;left:76%}29%{opacity:1;left:76%}33%{opacity:0;left:76%}34%,75%{opacity:0;left:22%}77%{opacity:1;left:22%}81%,100%{opacity:0;left:22%}}
+@media(prefers-reduced-motion:reduce){.actor,.actor *, .puff{animation:none!important}.syringe{left:5%}.germ{left:80%}}
+</style></head><body>
+<div class="stage" aria-label="Playful animated syringe and germ chasing and hiding">
+<div class="actor syringe"><svg viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg" aria-label="Cartoon syringe">
+  <g transform="rotate(32 50 60)">
+   <rect x="32" y="24" width="36" height="72" rx="10" fill="#b9e9ff" stroke="#177cbd" stroke-width="4"/>
+   <rect x="37" y="42" width="26" height="48" rx="5" fill="#ecffff"/>
+   <rect class="barrel-green" x="37" y="42" width="26" height="48" rx="5" fill="#45e879" opacity="0"/>
+   <rect x="27" y="16" width="46" height="10" rx="4" fill="#57b9e9" stroke="#177cbd" stroke-width="3"/>
+   <rect x="45" y="3" width="10" height="15" rx="3" fill="#b9e9ff" stroke="#177cbd" stroke-width="3"/>
+   <path d="M50 96 V111" stroke="#c6efff" stroke-width="6" stroke-linecap="round"/>
+   <path d="M50 111 V118" stroke="#e8faff" stroke-width="2" stroke-linecap="round"/>
+   <g class="look-happy"><ellipse cx="43" cy="52" rx="3" ry="5" fill="#173650"/><ellipse cx="57" cy="52" rx="3" ry="5" fill="#173650"/><path d="M41 65 Q50 75 59 65" fill="none" stroke="#173650" stroke-width="3" stroke-linecap="round"/></g>
+   <g class="look-search"><path d="M38 46 L46 44 M54 44 L62 46" stroke="#173650" stroke-width="3"/><circle cx="43" cy="54" r="3" fill="#173650"/><circle cx="57" cy="54" r="3" fill="#173650"/><ellipse cx="50" cy="67" rx="4" ry="5" fill="#173650"/></g>
+   <g class="look-win"><path d="M38 52 Q43 46 47 52 M53 52 Q57 46 62 52" fill="none" stroke="#173650" stroke-width="3"/><path d="M40 65 Q50 81 60 65" fill="#173650"/></g>
+  </g></svg></div>
+<div class="actor germ"><svg viewBox="0 0 100 110" xmlns="http://www.w3.org/2000/svg" aria-label="Cartoon spiky germ">
+ <path d="M50 5 L59 17 L72 10 L75 25 L90 25 L85 39 L98 49 L85 58 L90 73 L75 75 L72 92 L59 85 L50 103 L41 85 L28 92 L25 75 L10 73 L15 58 L2 49 L15 39 L10 25 L25 25 L28 10 L41 17 Z" fill="#48e88c" stroke="#138a55" stroke-width="4" stroke-linejoin="round"/>
+ <ellipse cx="34" cy="37" rx="11" ry="8" fill="#9bffc0" opacity=".55"/>
+ <g class="look-cheeky"><ellipse cx="38" cy="45" rx="6" ry="8" fill="white"/><ellipse cx="62" cy="45" rx="6" ry="8" fill="white"/><circle cx="40" cy="46" r="3" fill="#173a2a"/><circle cx="64" cy="46" r="3" fill="#173a2a"/><path d="M35 65 Q50 79 65 62" fill="none" stroke="#173a2a" stroke-width="4" stroke-linecap="round"/></g>
+ <g class="look-shock"><ellipse cx="38" cy="43" rx="9" ry="12" fill="white"/><ellipse cx="62" cy="43" rx="9" ry="12" fill="white"/><circle cx="39" cy="44" r="3" fill="#173a2a"/><circle cx="63" cy="44" r="3" fill="#173a2a"/><ellipse cx="50" cy="69" rx="7" ry="11" fill="#173a2a"/></g>
+ <g class="look-dizzy"><path d="M31 38 L43 50 M43 38 L31 50 M57 38 L69 50 M69 38 L57 50" stroke="#173a2a" stroke-width="4" stroke-linecap="round"/><path d="M40 72 Q50 62 60 72" fill="none" stroke="#173a2a" stroke-width="4"/></g>
+</svg></div><div class="puff">✧ ✦</div></div>
+</body></html>
+''', height=210, scrolling=False)
+
 
 ROOT = Path(__file__).resolve().parent
 SEARCH_DIRS = [ROOT / "cleaned_data", ROOT / "datasets", ROOT]
@@ -108,6 +239,9 @@ if incidence.empty:
 cases, coverage, incidence = canonical(cases), canonical(coverage), canonical(incidence)
 
 st.title("🌍 Global Vaccination & Disease Dashboard")
+
+
+
 st.caption("Interactive world view · disease surveillance · vaccination coverage")
 if cases.empty:
     st.error("No disease-case CSV found. Put dashboard_redesigned.py beside your cleaned_data folder containing cases_incidence_merged.csv, then refresh.")
@@ -143,14 +277,89 @@ left, middle, right = st.columns([1.05, 2.25, 1.05], gap="medium")
 with middle:
     st.subheader("🌐 Global Disease Cases Map")
     if "code" in filtered:
-        country_cases = filtered.dropna(subset=["code"]).groupby("code",as_index=False)["cases"].sum()
+        country_cases = filtered.dropna(subset=["code"]).groupby(["code", "disease"], as_index=False)["cases"].sum()
         country_cases = country_cases[country_cases["code"].str.len()==3]
     else:
-        country_cases = pd.DataFrame(columns=["code","cases"])
+        country_cases = pd.DataFrame(columns=["code", "disease", "cases"])
     globe = go.Figure()
     if not country_cases.empty:
         globe.add_trace(go.Choropleth(locations=country_cases["code"], z=country_cases["cases"], locationmode="ISO-3", colorscale="Blues", marker_line_color="rgba(130,200,230,.35)", marker_line_width=.4, colorbar=dict(title="Cases", len=.65, thickness=10), hovertemplate="%{location}<br>Cases: %{z:,.0f}<extra></extra>"))
-    globe.update_geos(projection_type="orthographic", showocean=True, oceancolor="#071b34", showland=True, landcolor="#183a55", showcountries=True, countrycolor="#6c94a9", bgcolor="rgba(0,0,0,0)", showcoastlines=True, coastlinecolor="#5e90a9")
+    globe.update_geos(projection_type="orthographic", showcoastlines=True, coastlinecolor="#6EDBFF", showland=True,
+                      landcolor="#173C5B", showocean=True, oceancolor="#06182D", showlakes=True, lakecolor="#06182D",
+                      bgcolor="rgba(0,0,0,0)")
+
+    # Multicolored disease bubbles on the globe
+    neon_colors = [
+        "#FF00FF", "#00FFFF", "#39FF14", "#FFFF00",
+        "#FF5F1F", "#FF1493", "#9D00FF", "#00FF7F",
+        "#FF3131", "#00BFFF", "#FFD700", "#FF69B4"
+    ]
+
+    if not country_cases.empty:
+        diseases = sorted(country_cases["disease"].dropna().unique())
+
+        for i, disease in enumerate(diseases):
+            disease_data = country_cases[
+                country_cases["disease"] == disease
+                ].copy()
+
+            disease_data = disease_data[disease_data["cases"] > 0]
+
+            if disease_data.empty:
+                continue
+
+            bubble_sizes = (
+                    5 + 24 * (
+                    disease_data["cases"] /
+                    disease_data["cases"].max()
+            ) ** 0.5
+            )
+
+            globe.add_trace(
+                go.Scattergeo(
+                    locations=disease_data["code"],
+                    locationmode="ISO-3",
+                    mode="markers",
+                    marker=dict(
+                        size=bubble_sizes,
+                        color=neon_colors[i % len(neon_colors)],
+                        opacity=0.45,
+                        line=dict(color="white", width=0.5)
+                    ),
+                    text=[
+                        f"{disease}<br>{cases:,.0f} cases"
+                        for cases in disease_data["cases"]
+                    ],
+                    hovertemplate="%{location}<br>%{text}<extra></extra>",
+                    name=str(disease),
+                    showlegend=False
+                )
+            )
+
+    # Glowing blue elliptical ring beneath the globe
+    # Glowing levitation halo beneath the globe
+    for width, opacity, spread in [
+        (22, 0.06, 0.05),
+        (14, 0.12, 0.03),
+        (8, 0.30, 0.015),
+        (3, 0.95, 0.0),
+    ]:
+        globe.add_shape(
+            type="circle",
+            xref="paper",
+            yref="paper",
+            x0=0.18 - spread,
+            y0=0.015 - spread / 3,
+            x1=0.82 + spread,
+            y1=0.055 + spread / 3,
+            line=dict(
+                color=f"rgba(0, 230, 255, {opacity})",
+                width=width
+            ),
+            fillcolor="rgba(0,0,0,0)",
+            layer="below"
+        )
+
     globe.update_layout(height=510, margin=dict(l=0,r=0,t=0,b=0), paper_bgcolor="rgba(0,0,0,0)", dragmode="pan")
     st.plotly_chart(globe, use_container_width=True, config={"scrollZoom":True, "displaylogo":False})
     st.caption("Drag to rotate the globe; scroll or pinch to zoom. Blank filters mean all values.")
