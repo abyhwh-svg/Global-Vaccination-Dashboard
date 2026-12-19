@@ -10,6 +10,9 @@ import plotly.graph_objects as go
 import streamlit as st
 
 st.set_page_config(page_title="Global Vaccination & Disease Dashboard", page_icon="🌍", layout="wide", initial_sidebar_state="collapsed")
+from network_language import language_menu
+t = language_menu()
+
 st.markdown("""
 <style>
 .stApp {
@@ -238,7 +241,7 @@ if incidence.empty:
     incidence, incidence_source = load_excel("incidence-rate")
 cases, coverage, incidence = canonical(cases), canonical(coverage), canonical(incidence)
 
-st.title("🌍 Global Vaccination & Disease Dashboard")
+st.title(t("🌍 Global Vaccination & Disease Dashboard"))
 
 
 
@@ -257,11 +260,11 @@ all_diseases = sorted(cases["disease"].dropna().unique().tolist())
 all_years = sorted(cases["year"].dropna().astype(int).unique().tolist())
 all_countries = sorted(cases["name"].dropna().unique().tolist())
 with f1:
-    chosen_diseases = st.multiselect("Disease", all_diseases, placeholder="All diseases")
+    chosen_diseases = st.multiselect(t("Disease"), all_diseases, placeholder="All diseases")
 with f2:
-    chosen_years = st.multiselect("Year", all_years, placeholder="All years")
+    chosen_years = st.multiselect(t("Year"), all_years, placeholder="All years")
 with f3:
-    chosen_countries = st.multiselect("Location", all_countries, placeholder="All locations")
+    chosen_countries = st.multiselect(t("Location"), all_countries, placeholder="All locations")
 filtered = cases.copy()
 if chosen_diseases:
     filtered = filtered[filtered["disease"].isin(chosen_diseases)]
@@ -369,7 +372,7 @@ with middle:
     c.metric("Countries",f"{filtered['name'].nunique():,}")
 
 with left:
-    st.subheader("💉 Vaccination")
+    st.subheader(t("💉 Vaccination"))
     if coverage.empty or not {"name","year","coverage"}.issubset(coverage.columns):
         st.info("Vaccination coverage data not found or missing required columns.")
     else:
@@ -383,7 +386,7 @@ with left:
             st.markdown("**Vaccination coverage over time**")
             if "antigen" in v:
                 antigens = sorted(v["antigen"].dropna().unique().tolist())
-                antigen = st.selectbox("Vaccine", antigens, key="time_vaccine") if antigens else None
+                antigen = st.selectbox(t("Vaccine"), antigens, key="time_vaccine") if antigens else None
                 if antigen: vtime = v[v["antigen"]==antigen]
                 else: vtime = v
             else: vtime = v
@@ -409,7 +412,7 @@ with left:
             region_col = next((x for x in ("region","who_region","un_region") if x in v),None)
             if region_col:
                 regions = sorted(v[region_col].dropna().unique().tolist())
-                chosen_regions = st.multiselect("Regions",regions,default=regions[:2])
+                chosen_regions = st.multiselect(t("Regions"),regions,default=regions[:2])
                 r = v[v[region_col].isin(chosen_regions)].groupby(["year",region_col],as_index=False)["coverage"].mean()
                 line_panel(r,"year","coverage",region_col)
             else: st.info("No region column in the vaccination dataset.")
@@ -420,7 +423,7 @@ with left:
             st.dataframe(v.head(1000),use_container_width=True,hide_index=True)
 
 with right:
-    st.subheader("🦠 Disease")
+    st.subheader(t("🦠 Disease"))
     with st.container(border=True):
         st.markdown("**Disease breakdown**")
         d = filtered.groupby("disease",as_index=False)["cases"].sum().sort_values("cases",ascending=False).head(12)
