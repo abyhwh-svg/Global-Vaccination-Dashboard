@@ -14,7 +14,7 @@ st.set_page_config(page_title="Global Vaccination & Disease Dashboard", page_ico
 import importlib as _locale_importlib
 import network_language_names as _language_names
 import network_language as _network_language
-if "hy" not in _language_names.NATIVE_NAMES or "hy" not in _network_language.LANGUAGES:
+if _language_names.LANGUAGE_NAMES.get("hy", {}).get("he") != "եբրայերեն" or "hy" not in _network_language.LANGUAGES:
     _locale_importlib.invalidate_caches()
     _language_names = _locale_importlib.reload(_language_names)
     _network_language = _locale_importlib.reload(_network_language)
