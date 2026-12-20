@@ -18,7 +18,7 @@ if _language_names.LANGUAGE_NAMES.get("hy", {}).get("he") != "եբրայերեն
     _locale_importlib.invalidate_caches()
     _language_names = _locale_importlib.reload(_language_names)
     _network_language = _locale_importlib.reload(_network_language)
-t = _network_language.language_menu()
+_ui_text = _network_language.language_menu()
 
 st.markdown("""
 <style>
@@ -248,11 +248,11 @@ if incidence.empty:
     incidence, incidence_source = load_excel("incidence-rate")
 cases, coverage, incidence = canonical(cases), canonical(coverage), canonical(incidence)
 
-st.title(t("🌍 Global Vaccination & Disease Dashboard"))
+st.title(_ui_text("🌍 Global Vaccination & Disease Dashboard"))
 
 
 
-st.caption(t("Interactive world view · disease surveillance · vaccination coverage"))
+st.caption(_ui_text("Interactive world view · disease surveillance · vaccination coverage"))
 if cases.empty:
     st.error("No disease-case CSV found. Put dashboard_redesigned.py beside your cleaned_data folder containing cases_incidence_merged.csv, then refresh.")
     st.stop()
@@ -267,11 +267,11 @@ all_diseases = sorted(cases["disease"].dropna().unique().tolist())
 all_years = sorted(cases["year"].dropna().astype(int).unique().tolist())
 all_countries = sorted(cases["name"].dropna().unique().tolist())
 with f1:
-    chosen_diseases = st.multiselect(t("Disease"), all_diseases, placeholder="All diseases")
+    chosen_diseases = st.multiselect(_ui_text("Disease"), all_diseases, placeholder="All diseases")
 with f2:
-    chosen_years = st.multiselect(t("Year"), all_years, placeholder="All years")
+    chosen_years = st.multiselect(_ui_text("Year"), all_years, placeholder="All years")
 with f3:
-    chosen_countries = st.multiselect(t("Location"), all_countries, placeholder="All locations")
+    chosen_countries = st.multiselect(_ui_text("Location"), all_countries, placeholder="All locations")
 filtered = cases.copy()
 if chosen_diseases:
     filtered = filtered[filtered["disease"].isin(chosen_diseases)]
@@ -285,7 +285,7 @@ filtered["cases"] = filtered["cases"].fillna(0)
 # Responsive layout: Streamlit columns stack on narrow screens.
 left, middle, right = st.columns([1.05, 2.25, 1.05], gap="medium")
 with middle:
-    st.subheader(t("🌐 Global Disease Cases Map"))
+    st.subheader(_ui_text("🌐 Global Disease Cases Map"))
     if "code" in filtered:
         country_cases = filtered.dropna(subset=["code"]).groupby(["code", "disease"], as_index=False)["cases"].sum()
         country_cases = country_cases[country_cases["code"].str.len()==3]
@@ -372,16 +372,16 @@ with middle:
 
     globe.update_layout(height=510, margin=dict(l=0,r=0,t=0,b=0), paper_bgcolor="rgba(0,0,0,0)", dragmode="pan")
     st.plotly_chart(globe, use_container_width=True, config={"scrollZoom":True, "displaylogo":False})
-    st.caption(t("Drag to rotate the globe; scroll or pinch to zoom. Blank filters mean all values."))
+    st.caption(_ui_text("Drag to rotate the globe; scroll or pinch to zoom. Blank filters mean all values."))
     a,b,c = st.columns(3)
     a.metric("Filtered records",f"{len(filtered):,}")
     b.metric("Reported cases",f"{filtered['cases'].sum():,.0f}")
     c.metric("Countries",f"{filtered['name'].nunique():,}")
 
 with left:
-    st.subheader(t("💉 Vaccination"))
+    st.subheader(_ui_text("💉 Vaccination"))
     if coverage.empty or not {"name","year","coverage"}.issubset(coverage.columns):
-        st.info(t("Vaccination coverage data not found or missing required columns."))
+        st.info(_ui_text("Vaccination coverage data not found or missing required columns."))
     else:
         v = coverage.copy()
         if chosen_countries: v = v[v["name"].isin(chosen_countries)]
@@ -393,58 +393,58 @@ with left:
             st.markdown("**Vaccination coverage over time**")
             if "antigen" in v:
                 antigens = sorted(v["antigen"].dropna().unique().tolist())
-                antigen = st.selectbox(t("Vaccine"), antigens, key="time_vaccine") if antigens else None
+                antigen = st.selectbox(_ui_text("Vaccine"), antigens, key="time_vaccine") if antigens else None
                 if antigen: vtime = v[v["antigen"]==antigen]
                 else: vtime = v
             else: vtime = v
             trend = vtime.groupby("year",as_index=False)["coverage"].mean().sort_values("year")
             line_panel(trend,"year","coverage",height=210)
-        with st.expander(t("Compare vaccination coverage between countries")):
+        with st.expander(_ui_text("Compare vaccination coverage between countries")):
             countries_v = sorted(v["name"].dropna().unique().tolist())
             if len(countries_v)>=2:
-                one = st.selectbox(t("First country"), countries_v, index=0, key="v_country_1")
-                two = st.selectbox(t("Second country"), countries_v, index=1, key="v_country_2")
+                one = st.selectbox(_ui_text("First country"), countries_v, index=0, key="v_country_1")
+                two = st.selectbox(_ui_text("Second country"), countries_v, index=1, key="v_country_2")
                 subset = v[v["name"].isin([one,two])]
                 if "antigen" in subset:
                     opts = sorted(subset["antigen"].dropna().unique().tolist())
                     if opts:
-                        vac = st.selectbox(t("Vaccine to compare"),opts,key="v_compare_vaccine")
+                        vac = st.selectbox(_ui_text("Vaccine to compare"),opts,key="v_compare_vaccine")
                         subset = subset[subset["antigen"]==vac]
                 trend = subset.groupby(["year","name"],as_index=False)["coverage"].mean()
                 line_panel(trend,"year","coverage","name")
                 latest = subset.dropna(subset=["year","coverage"]).sort_values("year").groupby("name").tail(1)
                 st.dataframe(latest[["name","year","coverage"]],hide_index=True,use_container_width=True)
-            else: st.info(t("Select data containing at least two countries."))
-        with st.expander(t("Compare regions")):
+            else: st.info(_ui_text("Select data containing at least two countries."))
+        with st.expander(_ui_text("Compare regions")):
             region_col = next((x for x in ("region","who_region","un_region") if x in v),None)
             if region_col:
                 regions = sorted(v[region_col].dropna().unique().tolist())
-                chosen_regions = st.multiselect(t("Regions"),regions,default=regions[:2])
+                chosen_regions = st.multiselect(_ui_text("Regions"),regions,default=regions[:2])
                 r = v[v[region_col].isin(chosen_regions)].groupby(["year",region_col],as_index=False)["coverage"].mean()
                 line_panel(r,"year","coverage",region_col)
-            else: st.info(t("No region column in the vaccination dataset."))
-        with st.expander(t("Latest vaccination coverage comparison")):
+            else: st.info(_ui_text("No region column in the vaccination dataset."))
+        with st.expander(_ui_text("Latest vaccination coverage comparison")):
             latest = v.dropna(subset=["year","coverage"]).sort_values("year").groupby("name").tail(1).sort_values("coverage",ascending=False).head(15)
             bar_panel(latest,"name","coverage",height=300,horizontal=True)
-        with st.expander(t("Vaccination coverage dataset")):
+        with st.expander(_ui_text("Vaccination coverage dataset")):
             st.dataframe(v.head(1000),use_container_width=True,hide_index=True)
 
 with right:
-    st.subheader(t("🦠 Disease"))
+    st.subheader(_ui_text("🦠 Disease"))
     with st.container(border=True):
         st.markdown("**Disease breakdown**")
         d = filtered.groupby("disease",as_index=False)["cases"].sum().sort_values("cases",ascending=False).head(12)
         bar_panel(d,"disease","cases",height=280,horizontal=True)
-    with st.expander(t("Reported disease cases over time")):
+    with st.expander(_ui_text("Reported disease cases over time")):
         t = filtered.groupby("year",as_index=False)["cases"].sum().sort_values("year")
         line_panel(t,"year","cases")
-    with st.expander(t("Selected country diseases over time")):
+    with st.expander(_ui_text("Selected country diseases over time")):
         c = filtered.groupby(["year","disease"],as_index=False)["cases"].sum()
         if len(c["disease"].unique())>12:
             top = filtered.groupby("disease")["cases"].sum().nlargest(12).index
             c = c[c["disease"].isin(top)]
         line_panel(c,"year","cases","disease",height=290)
-    with st.expander(t("Disease incidence rate over time")):
+    with st.expander(_ui_text("Disease incidence rate over time")):
         if "incidence" in filtered:
             i = filtered.groupby("year",as_index=False)["incidence"].mean()
             line_panel(i,"year","incidence")
@@ -454,16 +454,16 @@ with right:
             if chosen_diseases and "disease" in i: i=i[i["disease"].isin(chosen_diseases)]
             if chosen_years: i=i[i["year"].isin(chosen_years)]
             line_panel(i.groupby("year",as_index=False)["incidence"].mean(),"year","incidence")
-        else: st.info(t("No incidence-rate column available."))
+        else: st.info(_ui_text("No incidence-rate column available."))
 
 st.divider()
-with st.expander(t("📊 Dataset overview, filtered records and data preview")):
+with st.expander(_ui_text("📊 Dataset overview, filtered records and data preview")):
     a,b,c=st.columns(3)
     a.metric("All records",f"{len(cases):,}")
     b.metric("Filtered records",f"{len(filtered):,}")
     c.metric("Diseases",f"{filtered['disease'].nunique():,}")
     st.dataframe(filtered.head(1000),use_container_width=True,hide_index=True)
-    st.download_button(t("Download filtered records (CSV)"),data=filtered.to_csv(index=False).encode("utf-8"),file_name="filtered_disease_records.csv",mime="text/csv")
-with st.expander(t("ℹ️ Data sources and interpretation")):
+    st.download_button(_ui_text("Download filtered records (CSV)"),data=filtered.to_csv(index=False).encode("utf-8"),file_name="filtered_disease_records.csv",mime="text/csv")
+with st.expander(_ui_text("ℹ️ Data sources and interpretation")):
     st.write(f"Disease cases: {cases_source or 'not found'}; coverage: {coverage_source or 'not found'}; incidence: {incidence_source or 'not found'}.")
-    st.caption(t("Case totals reflect reported observations, not population-adjusted rates. Coverage charts show means of available observations and are not necessarily population-weighted. Region comparisons require a region field in the coverage data. Missing data does not mean zero cases or zero vaccination."))
+    st.caption(_ui_text("Case totals reflect reported observations, not population-adjusted rates. Coverage charts show means of available observations and are not necessarily population-weighted. Region comparisons require a region field in the coverage data. Missing data does not mean zero cases or zero vaccination."))
