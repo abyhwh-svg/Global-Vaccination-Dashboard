@@ -45,6 +45,7 @@ for _locale, _labels in _VACCINE_CONTENT.items():
 for _locale, _labels in _VACCINE_UI.items():
     _merge_locale_display_terms(_locale, _labels)
 _ui_text = _network_language.language_menu()
+st.link_button(_ui_text("Open Motherboard"), _network_language.language_url("https://intergalactic-motherboard.onrender.com/"))
 _DISPLAY_LABELS = {
     "name": "Country", "code": "Country code", "disease": "Disease",
     "year": "Year", "cases": "Cases", "coverage": "Vaccination coverage",
