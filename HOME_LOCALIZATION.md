@@ -1,0 +1,8 @@
+# Update 112 — public dashboard interface
+
+- 71 language choices retained. All 17 tracked main-screen labels now have translations in 67 locale options including English. Hakha Chin, Tiddim Chin, Navajo and Romany retain partial coverage; all non-English options are still marked in development.
+- 60 tracked interface phrases and 36 disease, vaccine and coverage-category descriptions in Simplified Chinese, Traditional Chinese and Taiwanese Hokkien. Technical terms in the Hokkien version use standard written medical terminology. Translations are drafts pending native-speaker review.
+- 67 language options have the localization-in-development menu label; selected common locales also gain additional data-loading warnings.
+- Country display names use 61 non-English locale datasets; source names are kept in English and for unsupported languages, unknown codes and ambiguous mappings. ISO country codes, chart coordinates, saved selection values, source CSV data and CSV export remain canonical. No new medical recommendations or computations were introduced.
+- Country names were generated from the locally installed ISO 3166 code mapping (/usr/share/iso-codes/json/iso_3166-1.json) and Node's Unicode ICU 78.3 Intl.DisplayNames data. No translation service, browser identity data or medical records are sent. Country names are display labels, not statements about sovereignty. The generation script can reproduce the mapping using the installed list of locales. See THIRD_PARTY_COUNTRY_NAMES.md.
+- Additional code descriptions, country names in remaining languages, final native-speaker QA, chart rendering and accessibility coverage throughout the other sites remain incomplete.
