@@ -41,7 +41,7 @@ def language_menu():
     # Streamlit selectboxes include type-to-search and are native keyboard-accessible controls.
     empty, controls = st.columns([3, 2])
     with controls:
-        chosen = st.selectbox("🌐 " + TRANSLATIONS[selected]["Language"], LANGUAGE_ORDER[selected], format_func=lambda key: LANGUAGE_NAMES[selected][key] + '  —  ' + NATIVE_NAMES[key] + ('  (translation in development)' if key in PENDING_LANGUAGES else ''), key=widget_key, on_change=_remember, args=(widget_key,))
+        chosen = st.selectbox("🌐 " + TRANSLATIONS[selected]["Language"], LANGUAGE_ORDER[selected], format_func=lambda key: LANGUAGE_NAMES[selected][key] + '  —  ' + NATIVE_NAMES[key] + ('  (' + TRANSLATIONS[selected].get('translation in development', 'translation in development') + ')' if key in PENDING_LANGUAGES else ''), key=widget_key, on_change=_remember, args=(widget_key,))
         if chosen != "en":
             st.caption(_NOTES[chosen])
             covered = sum(TRANSLATIONS[chosen].get(k, k) != v for k, v in TRANSLATIONS["en"].items())
